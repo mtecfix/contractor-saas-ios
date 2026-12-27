@@ -15,7 +15,7 @@ import Foundation
         isLoading = false
     }
 
-    func create(jobId: String, clientName: String, clientEmail: String, amount: Double, dueDate: String, notes: String, lineItems: [[String: Double]] = []) async throws -> Invoice {
+    func create(jobId: String, clientName: String, clientEmail: String, amount: Double, dueDate: String, notes: String, lineItems: [LineItem] = []) async throws -> Invoice {
         let r = CreateInvoiceRequest(jobId: jobId, clientName: clientName, clientEmail: clientEmail,
             amount: amount, dueDate: dueDate, notes: notes, lineItems: lineItems)
         let inv = try await APIService.shared.createInvoice(r)

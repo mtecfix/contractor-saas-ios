@@ -65,7 +65,7 @@ struct CreateInvoiceView: View {
         let req = CreateInvoiceRequest(jobId: job.id, clientName: job.clientName,
             clientEmail: job.clientEmail, amount: job.totalAmount,
             dueDate: df.string(from: dueDate), notes: notes,
-            lineItems: [["description": job.description, "amount": job.totalAmount]])
+            lineItems: [LineItem(description: job.description, amount: job.totalAmount)])
         Task {
             do { created = try await APIService.shared.createInvoice(req) }
             catch { self.error = error.localizedDescription }
