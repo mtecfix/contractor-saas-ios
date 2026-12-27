@@ -21,6 +21,11 @@ struct Invoice: Codable, Identifiable {
     }
 }
 
+struct LineItem: Codable {
+    let description: String
+    let amount: Double
+}
+
 struct CreateInvoiceRequest: Codable {
     let jobId: String
     let clientName: String
@@ -28,5 +33,5 @@ struct CreateInvoiceRequest: Codable {
     let amount: Double
     let dueDate: String
     let notes: String
-    let lineItems: [[String: Double]]
+    let lineItems: [LineItem]
 }
